@@ -978,6 +978,19 @@ static void su_load_set(si_ui *u, int i)
     g->sound_sig++;
 }
 
+/* how many steps the knob's value has from end to end (0: a list, an action), for the faster turns (knob_accel.h) */
+int su_knob_steps(const si_ui *u, int k)
+{
+    if (k == SU_K_SELECT)
+        return 200 - 60;                             /* the tempo */
+    if (k == SU_K_ALGO)
+        return 1000;                               /* the songs */
+    if (k < SU_K1 || k > SU_K4)
+        return 0;
+    const su_cdef *c = &SU_CARDS[u->page][k - SU_K1];
+    return c->kind == SC_NUM || c->kind == SC_CRUSH || c->kind == SC_SIGNED ? (c->hi - c->lo) / c->step : 0;
+}
+
 void su_knob(si_ui *u, int k, int d)
 {
     si_groove *g = u->g;

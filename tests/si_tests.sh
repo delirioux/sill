@@ -12,5 +12,7 @@ cc -std=c11 -O2 -Wall -Wextra -Wshadow -Wdouble-promotion -Werror -Ifirmware/src
    -o build/host/si_groove.o
 cc -std=c11 -O2 -Wall -Ifirmware/src -o build/host/si_groove_test tests/si_groove_test.c firmware/src/si_groove.c -lm
 build/host/si_groove_test
+cc -std=c11 -O2 -Wall -Wextra -Werror -Ifirmware/src -o build/host/knob_accel_test tests/knob_accel_test.c
+build/host/knob_accel_test
 sh tests/si_ui_test.sh build/si_ui
 echo "si_tests: all passed"

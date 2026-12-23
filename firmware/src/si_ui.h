@@ -64,6 +64,7 @@ typedef struct {
 
 void su_init(si_ui *u, si_groove *g);
 void su_knob(si_ui *u, int knob, int delta);
+int su_knob_steps(const si_ui *u, int knob);   /* its value's steps from end to end, 0: a list */
 void su_button(si_ui *u, int button, bool down);
 void su_key(si_ui *u, int note, bool down);
 void su_tick(si_ui *u, int ms);           /* timers; every frame */

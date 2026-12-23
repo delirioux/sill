@@ -11,6 +11,7 @@
  *     acts), a part's sound loaded when it changed (a preset load is the main loop's), the cards into the tracks,
  *     the LEDs, the settings and sets saved while stopped, the screen.
  * Tracks: 1 STABS, 2 BASS, 3 HOOK, 4 DRUMS (si_sounds.h). */
+#include "knob_accel.h"
 #include "si_groove.h"
 #include "si_sounds.h"
 #include "si_ui.h"
@@ -271,6 +272,7 @@ static void si_fw_init(void)
 
 /* ---- the main loop ----------------------------------------------------------------------------------------------- */
 static uint32_t si_notes_prev;
+static knob_accel_t si_acc[NE];                          /* the knobs' speed */
 static void si_input(void)
 {
     uint32_t released = 0, pressed = fm1_input_edges(&released), b, k;
@@ -293,7 +295,7 @@ static void si_input(void)
         int32_t s = panel_enc(k);
         if (s) {
             fm1_irq_off();
-            su_knob(&si_u, KNOB[k], s);
+            su_knob(&si_u, KNOB[k], knob_accel(&si_acc[k], fm1_ms, s, su_knob_steps(&si_u, KNOB[k])));
             fm1_irq_on();
         }
     }
