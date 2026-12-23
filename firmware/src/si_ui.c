@@ -97,6 +97,7 @@ typedef struct {
 } su_cdef;
 #define SS_(f) ((uint8_t)__builtin_offsetof(si_settings, f))
 static const char *const SN_ONOFF[] = {"OFF", "ON"};
+static const char *const SN_ARC[] = {"OFF", "ON", "LOOP"};   /* (ON: the next song after each round; LOOP: the same) */
 static const char *const SN_LOOK[] = {"FLAT", "LINE"};
 static const char *const SN_HATS[] = {"8THS", "16THS", "OFFBEAT", "OPEN"};
 static const char *const SN_FILLS[] = {"OFF", "8 BARS", "4 BARS", "2 BARS"};
@@ -132,7 +133,7 @@ static const su_cdef SU_CARDS[SU_PAGES][4] = {
     [SU_PG_MIX] = {C_NUM("STABS", lvl[0]), C_NUM("BASS", lvl[1]), C_NUM("HOOK", lvl[2]), C_NUM("DRUMS", lvl[3])},
     [SU_PG_SPACE] = {C_NUM("REVERB", reverb), C_NUM("DELAY", delay),
                      {"TIME", SS_(dtime), SC_LIST, 0, SI_DTIME_COUNT - 1, 1, SIS_DTIME_NAMES, 0}, C_NUM("WIDTH", width)},
-    [SU_PG_ARC] = {C_LIST("ARC", arc, SN_ONOFF), C_VALS("VERSE", verse, SV_SECTION), C_VALS("CHORUS", chorus, SV_SECTION),
+    [SU_PG_ARC] = {C_LIST("ARC", arc, SN_ARC), C_VALS("VERSE", verse, SV_SECTION), C_VALS("CHORUS", chorus, SV_SECTION),
                    C_LIST("KEY UP", keyup, SN_KEYUP)},
     [SU_PG_HOOK] = {C_LIST("SPEED", speed, SN_SPEED), C_VALS("RANGE", range, SV_RANGE),
                     {"GATE", SS_(gate), SC_NUM, 10, 100, 5, 0, 0}, C_VALS("REPEAT", repeat, SV_REPEAT)},
@@ -968,6 +969,7 @@ static void su_load_set(si_ui *u, int i)
     si_settings_fix(&s);
     si_all_off(g);
     g->s = s;
+    g->own = false;                                /* (a set stays the song it is until another is picked) */
     g->next_style = g->next_song = -1;
     g->perf_up = 0;
     g->perf_next = -1;

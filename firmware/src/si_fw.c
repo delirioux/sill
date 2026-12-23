@@ -228,6 +228,19 @@ static void si_splash(void)
 }
 
 /* ---- start ------------------------------------------------------------------------------------------------------ */
+/* another song at every power-on: the ADC's noise and the clock's start, as Tuna's */
+static uint32_t si_entropy(void)
+{
+    uint32_t h = 2166136261u;
+    for (int i = 0; i < 64; i++) {
+        h = (h ^ (uint32_t)fm1_adc_read(FM1_ADC_BATT)) * 16777619u;
+        h = (h ^ (uint32_t)fm1_adc_read(FM1_ADC_MASTER)) * 16777619u;
+        h = (h ^ fm1_ticks()) * 16777619u;
+        h ^= h >> 15;
+    }
+    return h;
+}
+
 static void si_fw_init(void)
 {
     uint32_t i;
@@ -249,7 +262,7 @@ static void si_fw_init(void)
     si_init(&si_g, (float)FS);
     si_settings_load();
     si_g.s.palette = (uint8_t)(settings.palette % NPALETTES);
-    si_rebuild(&si_g);
+    si_queue_song(&si_g, (int)(si_entropy() % 1000u));       /* (the style and the rest as last left; stopped: at once) */
     si_set_sound(&si_g, si_sound, 0);
     su_init(&si_u, &si_g);
     si_sets_load();

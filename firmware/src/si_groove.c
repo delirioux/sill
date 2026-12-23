@@ -267,7 +267,7 @@ void si_settings_fix(si_settings *s)
     s->delay = (uint8_t)clampi(s->delay, 0, 100);
     s->dtime = (uint8_t)clampi(s->dtime, 0, SI_DTIME_COUNT - 1);
     s->width = (uint8_t)clampi(s->width, 0, 100);
-    s->arc = (uint8_t)(s->arc ? 1 : 0);
+    s->arc = (uint8_t)(s->arc > 2 ? 1 : s->arc);   /* (2: LOOP) */
     s->verse = (uint8_t)(s->verse >= 16 ? 16 : 8);
     s->chorus = (uint8_t)(s->chorus >= 16 ? 16 : 8);
     s->keyup = (uint8_t)clampi(s->keyup, 0, 2);
@@ -576,6 +576,7 @@ static const drum_pat_t DRUM_PATS[DRUMS_COUNT] = {
 };
 
 /* ---- the engine ------------------------------------------------------------------------------------------- */
+static void own_now(si_groove *g);
 void si_init(si_groove *g, float sample_rate)
 {
     memset(g, 0, sizeof *g);
@@ -588,6 +589,7 @@ void si_init(si_groove *g, float sample_rate)
         g->key_note[k] = -1;
     for (int p = 0; p < SI_PARTS; ++p)
         g->cut[p] = 127;
+    own_now(g);
     si_rebuild(g);
 }
 
@@ -750,7 +752,43 @@ static void key_line(si_groove *g)
         part_off(g, SI_BASS);
         g->tr = tr;
         si_rebuild(g);                             /* (the chords' names: the key up in them) */
+        if (g->playing) {                          /* the key the keys now have to play in */
+            char m[24] = "KEY NOW ";
+            cpy(m + 8, si_note_name(g->s.key + tr), (int)sizeof m - 8);
+            msg(g, m);
+        }
     }
+}
+
+/* the song as it came in: its loop and its sounds. Changed by hand, or a set loaded, the song stays (song_moves) */
+static void own_now(si_groove *g)
+{
+    g->own_chords = g->s.chords;
+    for (int i = 0; i < 3; ++i)
+        g->own_snd[i] = g->s.snd[i];
+    g->own = true;
+}
+
+/* ARC ON: after a full round the next song; LOOP, or a song made yours: the same one round again */
+static bool song_moves(const si_groove *g)
+{
+    return g->s.arc == 1 && g->own && g->s.chords == g->own_chords &&
+           g->s.snd[0] == g->own_snd[0] && g->s.snd[1] == g->own_snd[1] && g->s.snd[2] == g->own_snd[2];
+}
+
+/* a song in now: its loop (and sounds) from the style's */
+static void song_in(si_groove *g, int song)
+{
+    g->s.song = (uint16_t)song;
+    uint32_t r = (uint32_t)g->s.song * 2246822519u + (uint32_t)g->s.style;
+    g->s.chords = SI_STYLE[g->s.style].loops[rnd_n(&r, 4)];
+    si_song_sounds(&g->s);                     /* each song its own sounds from the style's pool */
+    g->sound_sig++;
+    g->next_song = -1;
+    g->perf_up = 0;
+    g->perf_next = -1;
+    si_rebuild(g);
+    own_now(g);
 }
 
 /* a new bar: what waited for the bar line comes in, the form moves on */
@@ -785,19 +823,12 @@ static void bar_line(si_groove *g)
         g->next_song = -1;
         g->perf_up = 0;
         g->perf_next = -1;
+        own_now(g);
         g->sound_sig++;
         si_all_off(g);
         si_rebuild(g);
     } else if (g->next_song >= 0) {
-        g->s.song = (uint16_t)g->next_song;
-        uint32_t r = (uint32_t)g->s.song * 2246822519u + (uint32_t)g->s.style;
-        g->s.chords = SI_STYLE[g->s.style].loops[rnd_n(&r, 4)];
-        si_song_sounds(&g->s);                     /* each song its own sounds from the style's pool */
-        g->sound_sig++;
-        g->next_song = -1;
-        g->perf_up = 0;
-        g->perf_next = -1;
-        si_rebuild(g);
+        song_in(g, g->next_song);
     }
     if (g->brk && !g->brk_held && g->bar >= g->brk_end) {   /* the break over: the chorus, a crash */
         g->brk = false;
@@ -813,7 +844,10 @@ static void bar_line(si_groove *g)
             if (g->sec == SI_SEC_CHORUS2) {        /* round again: a new hook */
                 g->round++;
                 g->hook_var++;
-                si_rebuild(g);
+                if (song_moves(g))
+                    song_in(g, (g->s.song + 1) % 1000);     /* (its own melody with it) */
+                else
+                    si_rebuild(g);
             }
             if (g->s.crash != SI_CRASH_OFF && (nx == SI_SEC_VERSE || nx == SI_SEC_CHORUS || nx == SI_SEC_CHORUS2))
                 g->crash_next = true;

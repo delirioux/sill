@@ -6,7 +6,7 @@ screen. A page's button pressed again goes to its second page where it has one.
 
 ## Playing
 
-PLAY starts with the intro (with ARC on) and stops. PRESETS opens the list of the ten styles while you turn; the
+Every power-on brings another song in the style you left. PLAY starts with the intro (with ARC on) and stops. PRESETS opens the list of the ten styles while you turn; the
 chosen one comes in on the next bar line, NEXT in the header until it does. ALGORITHM picks a new song in the same
 style on the next bar: its number seeds the chord loop, the bass line, the hook and the sounds, so a song always
 comes back the same. SELECT is the tempo, MASTER the volume.
@@ -20,7 +20,7 @@ roll comes in the fourth and the chorus slams back on the bar line. Hold it: the
 the roll, then the chorus.
 
 **SEQ is KEY UP.** The whole song a semitone up from the next bar line; again for +2, +3, and once more to go home.
-A new style or song starts at home again. With ARC on, the last chorus goes up on its own as well (ARC > KEY UP).
+The screen names the new key as it comes in (KEY NOW A#). A new style or song starts at home again. With ARC on, the last chorus goes up on its own as well (ARC > KEY UP).
 
 **The keys** play the HOOK, live, as you press them: an off note is yours to play. MENU's **SNAP** (hold
 HOME, KNOB 3) snaps them to the scale (and to the key up) instead, so any key you press is in key. While you
@@ -45,7 +45,7 @@ With ARC on, a song goes:
 | **BREAK** | 8 | The chords held and the hook, softer; no bass, no drums; the last two bars a roll back in. |
 | **CHORUS** | 8 or 16 | Again, KEY UP's semitones higher. |
 
-Then round again from the VERSE, with a new hook and the key back home. With ARC off the chorus plays on and on.
+Then on from the VERSE with the next song (ARC LOOP: the same one with a new hook), the key back home. With ARC off the chorus plays on and on.
 
 ## The pages
 
@@ -60,7 +60,7 @@ Then round again from the VERSE, with a new hook and the key back home. With ARC
 | **DRUMS** (EDIT) | **KIT** as on SOUND. **KICK** PUNCH or ROUND, tuned to each chord's root (on EURO), so it walks with the bass. **CLAP** the backbeat: CLAP, SNARE or BOTH. **CRASH** OFF, on each SECTION, or every 8 BARS in the chorus too. |
 | **MIX** (GLO) | the four parts' levels (the stabs sit 2 dB under the others at the same number). |
 | **SPACE** (GLO again) | **REVERB**, **DELAY**, **TIME** the delay in 1/16, 1/8, 3/16 or 1/4, **WIDTH** the stereo spread. |
-| **ARC** (ENV) | **ARC** on: the song has its form; off: the chorus on and on. **VERSE** 8 or 16 bars. **CHORUS** 8 or 16 bars. **KEY UP** the last chorus OFF, +1 or +2. |
+| **ARC** (ENV) | **ARC** ON: the song has its form, then the next song (one you changed by hand, or a set's, stays); LOOP: the same song again; OFF: the chorus on and on. **VERSE** 8 or 16 bars. **CHORUS** 8 or 16 bars. **KEY UP** the last chorus OFF, +1 or +2. |
 | **HOOK** (ENV again) | Some songs' hooks hold a tuplet: a triplet (3 notes in the space of 2 eighths), a quadruplet (4 in the space of 3 eighths), a quintuplet (5 in the space of 4 sixteenths) or a sextuplet (6 in the space of 4 sixteenths), the chord's tones up or down, more often the faster the SPEED; the panel draws it. **SPEED** SLOW (long sung notes), MID (eighths), FAST (the syncopated sixteenth riff) or PAD (no tune: the chords held, a fill that plays through the verse too; PIANOHOUSE starts with it, on the PAD sound). **RANGE** 1 or 2 octaves. **GATE** how long each note holds. **REPEAT** the hook's phrase: 1, 2 or 4 bars, a motif and its answer. The panel draws the hook, the note playing lit (ITALO: its arpeggio). |
 | **SETS** (SAVE) | Eight sets: the whole song, style and all. **SET** picks one, **LOAD** and **STORE** turned right do it, **CLEAR** turned right three times empties it. |
 | **MENU** (hold HOME) | **COLOR** the palette: LASER by default, and Felucca's. **LOOK** FLAT or LINE. **SNAP** the keys: OFF, as you press them (the default), or ON, onto the scale. The panel: the version and the CPU, the audio's load (as [Tuna](https://github.com/delirioux/tuna)'s MENU > SYSTEM > INFO shows it). |

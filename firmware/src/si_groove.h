@@ -144,6 +144,8 @@ typedef struct {
     /* what waits for the next bar line */
     int next_style;                                /* -1 none */
     int next_song;                                 /* -1 none */
+    bool own;                                      /* the song is as it came in: ARC may move on to the next */
+    uint8_t own_chords, own_snd[3];                /* its loop and sounds then */
     /* the key up: the song's notes this many semitones up (the arc's last chorus plus SEQ's) */
     int tr;                                        /* sounding now */
     int perf_up;                                   /* SEQ's share, 0..SI_KEYUP_MAX */

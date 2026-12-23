@@ -43,7 +43,7 @@ second page where it has one. HOME takes you back to PLAY. The keys only ever pl
 | --- | --- |
 | Key and chords | **SCL**: **KEY**, **SCALE**, **CHORDS** (twelve loops), **BARS** a chord |
 | Groove | **ARP**: **SWING**, **HATS**, **BASS** (OFFBEAT, OCTAVE, ROLLING, REGGAE, LONG, BOUNCE), **FILLS** |
-| The song's form | **ENV**: **ARC** (intro, verse, pre, chorus, break, chorus), **VERSE**, **CHORUS** bars, **KEY UP** for the last chorus |
+| The song's form | **ENV**: **ARC** (ON: the next song after each round, LOOP: the same; intro, verse, pre, chorus, break, chorus), **VERSE**, **CHORUS** bars, **KEY UP** for the last chorus |
 | The hook | **ENV** again: **SPEED** (SLOW, MID, FAST, PAD), **RANGE**, **GATE**, **REPEAT** |
 
 ## Keep and connect
