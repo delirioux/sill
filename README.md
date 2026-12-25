@@ -2,6 +2,8 @@
 
 **[Quick cheat sheet](https://delirioux.github.io/sill/cheatsheet/): every control and what it does.**
 
+**[Sill button map basic](docs/button-map-basic.png): where each button takes you, on one page.**
+
 # Sill
 
 <p align="center"><img src="docs/sill-logo.png" alt="Sill" width="256"></p>
