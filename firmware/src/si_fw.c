@@ -102,10 +102,17 @@ static void si_sets_load(void)
 #if FELUCCA_FLASH
     static si_sets_rec r;                                    /* (static: 8 records, off the stack) */
     memset(&r, 0, sizeof r);
-    if (st_load(OBJ_PROJECT0 + 1u, &r, sizeof r) == (int)sizeof r && r.magic == SI_SETS_MAGIC && r.size == sizeof r.s[0]) {
+    int n = st_load(OBJ_PROJECT0 + 1u, &r, sizeof r);
+    uint32_t hd = (uint32_t)((const uint8_t *)r.s - (const uint8_t *)&r);
+    /* (an older, shorter record: each set at its own size, the new fields their defaults) */
+    if (n > 0 && r.magic == SI_SETS_MAGIC && r.size && r.size <= sizeof r.s[0] &&
+        (uint32_t)n >= hd + (uint32_t)SI_SETS * r.size) {
         for (int i = 0; i < SI_SETS; ++i) {
-            si_u.sets[i] = r.s[i];
-            si_settings_fix(&si_u.sets[i]);
+            si_settings s;
+            si_defaults(&s);
+            memcpy(&s, (const uint8_t *)r.s + (uint32_t)i * r.size, r.size);
+            si_settings_fix(&s);
+            si_u.sets[i] = s;
         }
         si_u.set_used = r.used;
     }

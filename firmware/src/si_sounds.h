@@ -349,6 +349,10 @@ static inline void sis_song(const si_settings *s)
     song.g[G_RSIZE] = (int16_t)(60 + s->reverb * 30 / 100);
     song.g[G_RDAMP] = 50;
     song.g[G_RTYPE] = 0;                          /* (Felucca's ROOM model) */
+#if FELUCCA_SILL
+    sim_room = s->reverb;                         /* (the mix bus: si_master.c) */
+    sim_glue = s->glue;
+#endif
 }
 
 /* the block's controls into the tracks (the audio ISR, before the mix): the lift and the pump */

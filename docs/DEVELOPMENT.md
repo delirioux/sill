@@ -45,6 +45,7 @@ Sill's files are `firmware/src/si_*`, `tests/si_*`, `tools/si_*`, `web/si_*` and
 | `si_sounds.h` | the forty-eight sounds on Felucca's engines and their trims, the kits and the choir's notes, and how a part's cards set its track (level, pan, sends, the matrix's lift and pump slots, the VOX page, TONE) |
 | `si_fm6.inc` | the FM6 patches (ORCH HIT, Sill's; SLAP, FRETLESS (SLIDE), Tuna's), made by `tools/si_fm6.py` |
 | `tools/si_piano.py` | the PIANO: six notes of VCSL's Kawai grand (CC0), made bright and hard, into `assets/samples-cc0/PIANO/` |
+| `si_master.c` | the mix bus (in `fx.c`'s `mix_block`, before MASTER): the room's first reflections, the fixed EQ, GLUE's compressor |
 | `si_ui.h/.c` | the thirteen pages, the cards, the styles list, the sets, on Felucca's `gfx.c` |
 | `si_fw.c` | the glue: the groove on the tracks and MIDI out, loading a part's sound when it changes, the panel, the key LEDs, the settings and the sets in flash, the splash |
 | `si_logo.inc` | the splash logo, made by `tools/si_logo.py` from the same drawing as `assets/logo.svg` (`tools/draw_logo.py`) |

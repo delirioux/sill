@@ -84,6 +84,7 @@ int main(int argc, char **argv)
     G.s.song = (uint16_t)env_int("SONG", 0);
     si_song_sounds(&G.s);                         /* (the song's sounds from its style's pool) */
     G.s.arc = (uint8_t)env_int("ARC", 1);
+    if (getenv("GLUE")) G.s.glue = (uint8_t)env_int("GLUE", 1);
     if (getenv("KIT")) G.s.snd[3] = (uint8_t)env_int("KIT", 0);
     if (getenv("LIFT")) G.s.lift = (uint8_t)env_int("LIFT", 85);
     if (getenv("PUMP")) G.s.pump = (uint8_t)env_int("PUMP", 70);

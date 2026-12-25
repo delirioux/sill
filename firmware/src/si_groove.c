@@ -228,6 +228,7 @@ void si_defaults(si_settings *s)
     s->palette = 10;                               /* LASER (ui_palettes.h UI_LASER_INDEX) */
     s->look = 0;
     s->keysnap = 0;                                /* (the keys as pressed) */
+    s->glue = SI_GLUE_SOFT;                        /* (the PUMP does the rest) */
 }
 
 void si_settings_fix(si_settings *s)
@@ -278,6 +279,8 @@ void si_settings_fix(si_settings *s)
     s->bpm = (uint8_t)clampi(s->bpm ? s->bpm : 136, 60, 200);
     s->look = (uint8_t)(s->look ? 1 : 0);
     s->keysnap = (uint8_t)(s->keysnap == 1);       /* (an old record's padding: OFF) */
+    if (s->glue >= SI_GLUES)
+        s->glue = SI_GLUE_SOFT;
     if (s->song > 999)
         s->song = 0;
 }
@@ -815,6 +818,7 @@ static void bar_line(si_groove *g)
         g->s.palette = old.palette;
         g->s.look = old.look;
         g->s.keysnap = old.keysnap;
+        g->s.glue = old.glue;
         if (keep_song >= 0) {
             g->s.song = (uint16_t)keep_song;
             si_song_sounds(&g->s);
