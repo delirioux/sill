@@ -135,5 +135,5 @@ sysroot). Design notes and the plan: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 ## Credits and licence
 
 GPL-3.0-only. Sill by delirioux and Claude; a fork of Daurade, [Flyfish](https://github.com/delirioux/flyfish) and Tuna (delirioux), forks of
-Felucca by Leo Kuroshita, Hügelton Instruments; the web installer is Felucca's. The drum and choir samples are CC0.
+Felucca by Leo Kuroshita, Hügelton Instruments; the web installer is Felucca's; the update loader's screen by Charles Vestal and Henri David, its key lights by KarolGralewski (felucca-bsp). The drum and choir samples are CC0.
 See [CREDITS.md](CREDITS.md) and [LICENSING.md](LICENSING.md).
