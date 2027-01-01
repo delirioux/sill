@@ -130,31 +130,33 @@ jobs:
           OTHER=$([ "$GITHUB_REF_NAME" = main ] && echo dev || echo main)
           git fetch --depth 1 origin "$OTHER"
           OSHA=$(git rev-parse FETCH_HEAD)
-          if [ "$OSHA" = "$GITHUB_SHA" ]; then
-            cp build/felucca.fwsc build/other.fwsc
-            [ -d build/si_emu ] && rm -rf build/other_emu && cp -r build/si_emu build/other_emu
-          else
-            git worktree add ../other "$OSHA"
-            (cd ../other && git submodule update --init --depth 1 && FELUCCA_SILL=1 ./build.sh)
-            cp ../other/build/felucca.fwsc build/other.fwsc
-            # its browser build too, so its pages keep their try/ (the site goes out without it if this fails)
-            if [ -d "$HOME/wasi/sys" ] && (cd ../other && WASI_SYSROOT="$HOME/wasi/sys" sh web/emu/si_build.sh); then
-              rm -rf build/other_emu && cp -r ../other/build/si_emu build/other_emu
-            fi
-          fi
-          echo "OTHER=$OTHER" >> "$GITHUB_ENV"
           echo "OSHA=${OSHA::7}" >> "$GITHUB_ENV"
+          if [ "$OSHA" != "$GITHUB_SHA" ]; then
+            git worktree add ../other "$OSHA"
+            cd ../other
+            git submodule update --init --depth 1
+            FELUCCA_SILL=1 ./build.sh
+            WASI_SYSROOT="$HOME/wasi/sys" sh web/emu/si_build.sh     # its browser build, for its try/
+          fi
 
       - name: The site (main's release at the root, dev's test build under dev/, each with its installer)
         if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'
+        # Each branch's pages come from its own checkout (its script, version, cheat sheet and browser build). Main's
+        # part missing on a push to dev stops the job: the published site stays as it is.
         run: |
-          if [ "$GITHUB_REF_NAME" = main ]; then MAIN=build/felucca.fwsc MS=${GITHUB_SHA::7} DEV=build/other.fwsc DS=$OSHA
-          else MAIN=build/other.fwsc MS=$OSHA DEV=build/felucca.fwsc DS=${GITHUB_SHA::7}; fi
-          # (try/: each branch's own browser build, build/si_emu for the branch pushed, build/other_emu for the other)
-          if [ "$GITHUB_REF_NAME" = main ]; then ME=build/si_emu DE=build/other_emu; else ME=build/other_emu DE=build/si_emu; fi
-          if [ -f "$DEV" ]; then SI_EMU_DIR=$DE python3 web/si_make_site.py "$DEV" "dev-$DS" _site/dev; fi
-          if [ -f "$MAIN" ]; then SI_EMU_DIR=$ME python3 web/si_make_site.py "$MAIN" "$MS" _site
-          else python3 web/si_make_site.py --waiting _site; fi
+          OWN=$PWD
+          O=../other
+          [ "${OSHA:-}" != "${GITHUB_SHA::7}" ] || O=.      # (both branches are at this commit: one build for both)
+          if [ "$GITHUB_REF_NAME" = main ]; then M=. MS=${GITHUB_SHA::7} D=$O DS=${OSHA:-}
+          else M=$O MS=${OSHA:-} D=. DS=${GITHUB_SHA::7}; fi
+          ls "$M"/build/felucca.fwsc >/dev/null || { echo "::error::main's package is missing: nothing published"; exit 1; }
+          if [ "$GITHUB_REF_NAME" != main ] && [ ! -f "$M/build/si_emu/sill.wasm" ]; then
+            echo "::error::main's browser build is missing: nothing published"; exit 1
+          fi
+          if ls "$D"/build/felucca.fwsc >/dev/null 2>&1; then
+            (cd "$D" && python3 web/si_make_site.py "$(ls build/felucca.fwsc | head -1)" "dev-$DS" "$OWN/_site/dev")
+          fi
+          (cd "$M" && python3 web/si_make_site.py "$(ls build/felucca.fwsc | head -1)" "$MS" "$OWN/_site")
 
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'
